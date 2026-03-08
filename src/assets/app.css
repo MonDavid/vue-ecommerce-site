@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* preserve a few helper classes used in the original Svelte project */
+.banner-height { height: 30rem; }
+@media screen and (max-width: 600px) {
+  .banner-height { height: auto; min-height: auto; }
+}
