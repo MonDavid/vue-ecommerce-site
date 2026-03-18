@@ -1,17 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import HomePage from '../pages/HomePage.vue'
-import ProductsPage from '@/pages/product/ProductsPage.vue'
-import OrderPage from '@/pages/order/OrderPage.vue'
-import FavoritePage from '@/pages/favorite/FavoritePage.vue'
-import CartPage from '@/pages/cart/CartPage.vue'
-import AccountPage from '@/pages/account/AccountPage.vue'
-import PaymentPage from '@/pages/payment/PaymentPage.vue'
-import ProductDetailPage from '@/pages/product/[id]/ProductDetailPage.vue'
 import PaymentSuccessPage from '@/pages/payment/success/PaymentSuccessPage.vue'
-import LoginPage from '@/pages/auth/LoginPage.vue'
-import RegisterPage from '@/pages/auth/RegisterPage.vue'
-import { api } from '@/lib/api'
+import { useAuthStore } from '@/stores/auth'
 
 export const LAYOUTS = {
   default: "default",
@@ -19,34 +9,20 @@ export const LAYOUTS = {
 }
 
 const routes = [
-  { path: '/', name: 'home', component: HomePage, meta: { layout: LAYOUTS.default } },
-  { path: '/login', name: 'login', component: LoginPage, meta: { layout: LAYOUTS.auth } },
-  { path: '/register', name: 'register', component: RegisterPage, meta: { layout: LAYOUTS.auth } },
-  { path: '/account', name: 'account', component: AccountPage, meta: { layout: LAYOUTS.default } },
-  { path: '/cart', name: 'cart', component: CartPage, meta: { layout: LAYOUTS.default } },
-  { path: '/favorite', name: 'favorite', component: FavoritePage, meta: { layout: LAYOUTS.default } },
-  { path: '/order', name: 'order', component: OrderPage, meta: { layout: LAYOUTS.default } },
-  {
-    path: '/payment', name: 'payment', component: PaymentPage, meta: { layout: LAYOUTS.default }, children: [{
-      // payment will be rendered inside payment's <router-view>
-      // when /payment/:id is matched
-      path: '/success',
-      component: PaymentSuccessPage,
-    },]
-  },
-  {
-    path: '/products', name: 'products', component: ProductsPage, meta: { layout: LAYOUTS.default },
-    children: [
-      {
-        // Proudct will be rendered inside Proudct's <router-view>
-        // when /product/:id is matched
-        path: '/:id',
-        component: ProductDetailPage,
-      },
-    ]
-  },
-
-]
+  { path: "/", component: () => import("@/pages/HomePage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/login", component: () => import("@/pages/auth/LoginPage.vue"), meta: { layout: LAYOUTS.auth } },
+  { path: "/register", component: () => import("@/pages/auth/RegisterPage.vue"), meta: { layout: LAYOUTS.auth } },
+  { path: '/account', name: 'account', component: () => import("@/pages/account/AccountPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: '/cart', name: 'cart', component: () => import("@/pages/cart/CartPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/products", component: () => import("@/pages/product/ProductsPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/products/:slug", component: () => import("@/pages/product/[id]/ProductDetailPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/favorites", component: () => import("@/pages/favorite/FavoritePage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/orders", component: () => import("@/pages/order/OrderPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/payment", component: () => import("@/pages/payment/PaymentPage.vue"), meta: { layout: LAYOUTS.default } },
+  { path: "/payment/success", component: () => import("@/pages/payment/success/PaymentSuccessPage.vue"), meta: { layout: LAYOUTS.default } },
+  // { path: "/orders/:id", component: () => import("@/pages/OrderDetailPage.vue"), meta: { auth: true } },
+  // { path: "/profile", component: () => import("@/pages/ProfilePage.vue"), meta: { auth: true } },
+];
 
 const router = createRouter({
   history: createWebHistory(),
@@ -60,17 +36,22 @@ const router = createRouter({
 |--------------------------------------------------------------------------
 */
 router.beforeEach(async (to) => {
-  const publicPages = ["/login", "/register"];
-  const authRequired = !publicPages.includes(to.path);
+  const auth = useAuthStore();
 
-  if (!authRequired) return true;
+  if (!auth.user) {
+    try {
+      await auth.fetchUser();
+    } catch {
+      auth.user = null;
+    }
+  }
 
-  try {
-    await api.get("/api/user"); // Breeze auth check
-    return true;
-  } catch {
+  if (to.meta.auth && !auth.isAuthenticated) {
     return "/login";
   }
+
+  return true;
 });
+
 
 export default router;

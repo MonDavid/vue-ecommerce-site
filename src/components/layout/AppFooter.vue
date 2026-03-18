@@ -20,7 +20,7 @@ const links = {
     { label: "New Arrivals", to: "/products?sort=new" },
   ],
   help: [
-    { label: "Track Order", to: "/order" },
+    { label: "Track Order", to: "/orders" },
     { label: "FAQs", to: "/faq" },
     { label: "Returns", to: "/returns" },
   ],

@@ -1,67 +1,3 @@
-<!-- <template>
-  <div>
-
-    <div class="w-100 banner-height flex flex-row justify-center overflow-hidden">
-      <section v-if="bannerStore.loading" class="banner-height w-full">
-        <div class="space-y-4 p-4">
-          <div class="banner-height animate-pulse bg-gray-300" />
-        </div>
-      </section>
-      <img v-else-if="bannerStore.banner" :src="bannerStore.banner" alt="" class="w-100 banner-height object-cover" />
-      <div v-else class="banner-height w-full flex items-center justify-center text-gray-500">No banner</div>
-    </div>
-
-    <div class="flex h-full w-full flex-auto flex-col overflow-hidden">
-      <div class="mx-auto w-full md:w-10/12">
-        <div v-if="productStore.loading" class="mt-10 grid grid-cols-2 gap-5 p-2 md:grid-cols-5 md:p-5">
-          <div v-for="n in 20" :key="n" class="p-3 border rounded bg-white">
-            <div class="animate-pulse bg-gray-300 h-32" />
-            <div class="mt-3 animate-pulse bg-gray-300 h-4" />
-            <div class="mt-2 animate-pulse bg-gray-300 h-4 w-1/2" />
-          </div>
-        </div>
-
-        <div v-else-if="productStore.items.length === 0" class="mt-10 p-5">
-          <h3 class="text-center text-lg border-b border-orange-600">No Product Found!</h3>
-        </div>
-
-        <div v-else class="mt-10 grid grid-cols-2 gap-5 p-2 md:grid-cols-5 md:p-5">
-          <ProductCard v-for="p in productStore.items" :key="p.id" :product="p" />
-        </div>
-      </div>
-
-      <Pagination :page="page" :total-pages="productStore.include.last_page || 1" @change="onPageChange" />
-    </div>
-  </div>
-</template>
-
-<script setup>
-import { onMounted, ref } from 'vue'
-import { useBannerStore } from '../stores/banner'
-import { useProductStore } from '../stores/product'
-import { useFavoriteStore } from '../stores/favorite'
-import ProductCard from '../components/ProductCard.vue'
-import Pagination from '../components/Pagination.vue'
-
-const bannerStore = useBannerStore()
-const productStore = useProductStore()
-const favoriteStore = useFavoriteStore()
-
-const page = ref(1)
-
-onMounted(async () => {
-  if (!bannerStore.banner) await bannerStore.fetchBanner()
-  await favoriteStore.getFavorite()
-  await productStore.getProducts(`/api/products/lists?page=${page.value}`)
-})
-
-async function onPageChange(newPage) {
-  page.value = newPage
-  await productStore.getProducts(`/api/products/lists?page=${page.value}`)
-}
-</script> -->
-
-
 <script setup>
 import { ref, onMounted, computed } from "vue"
 import { RouterLink } from "vue-router"
@@ -246,7 +182,7 @@ onMounted(fetchHome)
         <RouterLink
           v-for="p in products"
           :key="p.id"
-          :to="`/product/${p.id}`"
+          :to="`/products/${p.id}`"
           class="group rounded-3xl border border-neutral-200 bg-white overflow-hidden
                  hover:bg-neutral-50 transition"
         >
@@ -295,7 +231,7 @@ onMounted(fetchHome)
           <RouterLink
             v-for="p in saleProducts"
             :key="p.id"
-            :to="`/product/${p.id}`"
+            :to="`/products/${p.id}`"
             class="rounded-3xl border border-neutral-200 bg-white overflow-hidden hover:bg-neutral-50 transition"
           >
             <div class="aspect-square bg-neutral-50 overflow-hidden">

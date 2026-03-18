@@ -137,7 +137,7 @@ watch(drawerOpen, (open) => {
           </a>
         </RouterLink>
 
-        <RouterLink to="/favorite" custom v-slot="{ href, navigate, isActive }">
+        <RouterLink to="/favorites" custom v-slot="{ href, navigate, isActive }">
           <a :href="href" @click="navigate" :class="desktopLinkClass(isActive)">
             {{ t("my_items") }}
             <span :class="desktopIndicatorClass(isActive)" />
@@ -155,7 +155,7 @@ watch(drawerOpen, (open) => {
           </a>
         </RouterLink>
 
-        <RouterLink to="/order" custom v-slot="{ href, navigate, isActive }">
+        <RouterLink to="/orders" custom v-slot="{ href, navigate, isActive }">
           <a :href="href" @click="navigate" :class="desktopLinkClass(isActive)">
             {{ t("order") }}
             <span :class="desktopIndicatorClass(isActive)" />
@@ -223,7 +223,7 @@ watch(drawerOpen, (open) => {
               </ul>
             </div>
 
-            <RouterLink to="/favorite" class="flex items-center gap-3 px-3 py-2 rounded-2xl border border-neutral-200 bg-white
+            <RouterLink to="/favorites" class="flex items-center gap-3 px-3 py-2 rounded-2xl border border-neutral-200 bg-white
          hover:bg-neutral-100 active:bg-neutral-200 transition text-neutral-900" @click="closeDrawer">
               <img :src="favoriteIcon" class="h-5 w-5" alt="" />
               <span>{{ t("my_items") }}</span>
@@ -241,7 +241,7 @@ watch(drawerOpen, (open) => {
               <span>{{ t("cart") }}</span>
             </RouterLink>
 
-            <RouterLink to="/order" class="flex items-center gap-3 px-3 py-2 rounded-2xl border border-neutral-200 bg-white
+            <RouterLink to="/orders" class="flex items-center gap-3 px-3 py-2 rounded-2xl border border-neutral-200 bg-white
          hover:bg-neutral-100 active:bg-neutral-200 transition text-neutral-900" @click="closeDrawer">
               <img :src="orderIcon" class="h-5 w-5" alt="" />
               <span>{{ t("order") }}</span>

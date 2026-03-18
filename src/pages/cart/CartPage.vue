@@ -157,7 +157,7 @@ onMounted(loadCart)
             class="rounded-3xl border border-neutral-200 bg-white p-4"
           >
             <div class="flex gap-4">
-              <RouterLink :to="`/product/${item.product?.id}`" class="shrink-0">
+              <RouterLink :to="`/products/${item.product?.id}`" class="shrink-0">
                 <img
                   :src="imgUrl(item.product?.image)"
                   :alt="item.product?.name"
@@ -170,7 +170,7 @@ onMounted(loadCart)
                 <div class="flex items-start justify-between gap-3">
                   <div class="min-w-0">
                     <RouterLink
-                      :to="`/product/${item.product?.id}`"
+                      :to="`/products/${item.product?.id}`"
                       class="text-sm font-semibold text-neutral-900 hover:underline underline-offset-4 line-clamp-1"
                     >
                       {{ item.product?.name }}

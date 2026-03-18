@@ -35,7 +35,7 @@ import SuccessImg from "@/assets/icons/payment_success.jpg"
           </RouterLink>
 
           <RouterLink
-            to="/order"
+            to="/orders"
             class="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white
                    px-5 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-50 active:bg-neutral-100 transition"
           >

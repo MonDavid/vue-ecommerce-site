@@ -107,7 +107,7 @@ onMounted(fetchProducts)
 
       <div v-else class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-        <RouterLink v-for="p in products" :key="p.id" :to="`/product/${p.id}`" class="group rounded-3xl border border-neutral-200 bg-white overflow-hidden
+        <RouterLink v-for="p in products" :key="p.id" :to="`/products/${p.id}`" class="group rounded-3xl border border-neutral-200 bg-white overflow-hidden
                  hover:bg-neutral-50 transition">
           <div class="aspect-square bg-neutral-50 overflow-hidden">
             <img :src="p.image" :alt="p.name" class="h-full w-full object-cover group-hover:scale-[1.02] transition"

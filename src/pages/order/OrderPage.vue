@@ -214,7 +214,7 @@ onMounted(fetchOrders)
 
                 <RouterLink
                   v-if="o.id"
-                  :to="`/order/${o.id}`"
+                  :to="`/orders/${o.id}`"
                   class="h-10 inline-flex items-center rounded-2xl border border-neutral-900 bg-neutral-900 px-4
                          text-sm text-white hover:bg-neutral-800 active:bg-neutral-700 transition"
                 >
@@ -251,7 +251,7 @@ onMounted(fetchOrders)
 
                     <div class="mt-3 flex items-center justify-between">
                       <RouterLink
-                        :to="`/product/${it.product_id || it?.product?.id}`"
+                        :to="`/products/${it.product_id || it?.product?.id}`"
                         class="text-sm text-neutral-700 hover:text-neutral-900 underline underline-offset-4"
                       >
                         View product

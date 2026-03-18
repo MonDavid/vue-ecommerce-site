@@ -161,7 +161,7 @@ onMounted(fetchFavorites)
             class="group rounded-3xl border border-neutral-200 bg-white overflow-hidden
                    hover:bg-neutral-50 transition"
           >
-            <RouterLink :to="`/product/${item.product?.id ?? item.id}`" class="block">
+            <RouterLink :to="`/products/${item.product?.id ?? item.id}`" class="block">
               <div class="aspect-square bg-neutral-50 overflow-hidden">
                 <img
                   :src="imgUrl(item.product?.image ?? item.image)"
